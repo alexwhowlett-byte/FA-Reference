@@ -14,6 +14,7 @@
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.12);
       --danger: #f87171;
+      --w3w-red: #e11f26;
       --radius: 14px;
     }
 
@@ -260,6 +261,13 @@
       color: var(--accent);
     }
 
+    .badge-w3w {
+      background: rgba(225, 31, 38, 0.14);
+      color: #ff4d52;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
     /* Weather Station Iframe — Sized for 760x200 signature widget by default */
     .iframe-wrapper {
       position: relative;
@@ -341,7 +349,7 @@
       font-size: 0.9rem;
     }
 
-    /* Maps */
+    /* Maps & Reference Images */
     .trail-map-img {
       width: 100%;
       height: auto;
@@ -355,7 +363,7 @@
       opacity: 0.92;
     }
 
-    /* Patrol Jotform Buttons */
+    /* Patrol Jotform & Drug Reference Buttons */
     .form-links {
       display: flex;
       flex-direction: column;
@@ -386,6 +394,79 @@
 
     .form-btn.urgent {
       border-left-color: var(--danger);
+    }
+
+    /* what3words Card */
+    .w3w-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .w3w-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--w3w-red);
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .w3w-item:hover {
+      border-color: var(--w3w-red);
+      background: rgba(225, 31, 38, 0.08);
+    }
+
+    .w3w-place {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .w3w-address {
+      font-family: "Source Sans 3", "Inter", "Segoe UI", Roboto, sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .w3w-slashes {
+      color: var(--w3w-red);
+      font-weight: 900;
+      letter-spacing: -0.14em;
+      margin-right: 4px;
+    }
+
+    .w3w-footer-link {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(225, 31, 38, 0.45);
+      background: rgba(225, 31, 38, 0.1);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .w3w-footer-link:hover {
+      background: rgba(225, 31, 38, 0.22);
+      border-color: var(--w3w-red);
     }
 
     .error-msg {
@@ -464,6 +545,74 @@
       </div>
     </section>
 
+    <!-- DRUG REFERENCE & CHECKLISTS -->
+    <section class="card" data-card-id="drugs">
+      <div class="card-header">
+        <span class="card-title">Drugs &amp; Checklists</span>
+        <span class="badge">Reference</span>
+      </div>
+      <div class="form-links">
+        <a href="Penthrox%20Checklist.png" target="_blank" rel="noopener" class="form-btn">
+          <span>Penthrox Checklist</span>
+          <span>&nearr;</span>
+        </a>
+        <a href="Entonox%20Checklist.png" target="_blank" rel="noopener" class="form-btn">
+          <span>Entonox Checklist</span>
+          <span>&nearr;</span>
+        </a>
+        <a href="Algo.png" target="_blank" rel="noopener" class="form-btn">
+          <span>Paracetamol Ranges</span>
+          <span>&nearr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- WHAT3WORDS USEFUL LOCATIONS -->
+    <section class="card" data-card-id="w3w">
+      <div class="card-header">
+        <span class="card-title">what3words Locations</span>
+        <span class="badge badge-w3w">///</span>
+      </div>
+      <div class="w3w-list">
+        <a href="https://what3words.com/jungle.humans.junior" target="_blank" rel="noopener" class="w3w-item">
+          <span class="w3w-place">Visitor Centre</span>
+          <span class="w3w-address"><span class="w3w-slashes">///</span>jungle.humans.junior</span>
+        </a>
+        <a href="https://what3words.com/cabin.notion.lung" target="_blank" rel="noopener" class="w3w-item">
+          <span class="w3w-place">Summit</span>
+          <span class="w3w-address"><span class="w3w-slashes">///</span>cabin.notion.lung</span>
+        </a>
+        <a href="https://what3words.com/number.party.minute" target="_blank" rel="noopener" class="w3w-item">
+          <span class="w3w-place">A470 HLS</span>
+          <span class="w3w-address"><span class="w3w-slashes">///</span>number.party.minute</span>
+        </a>
+        <a href="https://what3words.com/clash.stone.inch" target="_blank" rel="noopener" class="w3w-item">
+          <span class="w3w-place">QSA</span>
+          <span class="w3w-address"><span class="w3w-slashes">///</span>clash.stone.inch</span>
+        </a>
+      </div>
+      <a href="https://what3words.com" target="_blank" rel="noopener" class="w3w-footer-link">
+        <span class="w3w-slashes">///</span>
+        <span>Open what3words.com &nearr;</span>
+      </a>
+    </section>
+
+    <!-- VITALS RANGES -->
+    <section class="card card-wide" data-card-id="vitals">
+      <div class="card-header">
+        <span class="card-title">Vitals Ranges</span>
+        <a href="Vitals.jpg" target="_blank" rel="noopener" class="badge" style="text-decoration: none;">Open Full Size &nearr;</a>
+      </div>
+      <a href="Vitals.jpg" target="_blank" rel="noopener" title="Click to open full-resolution vitals ranges chart">
+        <img
+          src="Vitals.jpg"
+          alt="Vitals Ranges"
+          class="trail-map-img"
+          loading="lazy"
+        />
+      </a>
+    </section>
+
     <!-- BPW TRAIL AND ACCESS MAP -->
     <section class="card card-wide" data-card-id="access-map">
       <div class="card-header">
@@ -513,11 +662,14 @@
     const LAYOUT_STORAGE_KEY = "bpw_dashboard_layout_v1";
 
     const DEFAULT_LAYOUT = {
-      order: ["forecast", "station", "forms", "access-map", "trail-map"],
+      order: ["forecast", "station", "forms", "drugs", "w3w", "vitals", "access-map", "trail-map"],
       cards: {
         "forecast":   { wide: false, height: "auto" },
         "station":    { wide: true,  height: "auto" },
         "forms":      { wide: false, height: "auto" },
+        "drugs":      { wide: false, height: "auto" },
+        "w3w":        { wide: false, height: "auto" },
+        "vitals":     { wide: true,  height: "auto" },
         "access-map": { wide: true,  height: "auto" },
         "trail-map":  { wide: false, height: "auto" }
       }
