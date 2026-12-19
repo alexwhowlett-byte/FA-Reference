@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Personal Command Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #0f172a;
@@ -11,11 +14,13 @@
       --card-border: #334155;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent: #eab308;
+      --accent-soft: rgba(234, 179, 8, 0.14);
       --danger: #f87171;
       --w3w-red: #e11f26;
       --radius: 14px;
+      --font-display: "Sublima", "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Sublima", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     *, *::before, *::after {
@@ -25,16 +30,19 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: var(--font-body);
       background: var(--bg);
       color: var(--text-main);
       padding: 16px;
       line-height: 1.5;
+      letter-spacing: -0.01em;
     }
 
     header {
       max-width: 1500px;
       margin: 0 auto 20px auto;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--card-border);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -43,8 +51,10 @@
     }
 
     header h1 {
-      font-size: 1.4rem;
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
     }
 
     .header-meta {
@@ -62,8 +72,9 @@
       border: 1px solid var(--accent);
       padding: 6px 12px;
       border-radius: 8px;
+      font-family: var(--font-display);
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -160,7 +171,7 @@
     }
 
     body.editing-layout .card {
-      border-color: rgba(56, 189, 248, 0.55);
+      border-color: rgba(234, 179, 8, 0.65);
       cursor: grab;
     }
 
@@ -246,8 +257,10 @@
     }
 
     .card-title {
-      font-size: 1.05rem;
-      font-weight: 600;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -259,6 +272,7 @@
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
+      font-weight: 600;
     }
 
     .badge-w3w {
@@ -310,8 +324,10 @@
     }
 
     .temp-big {
+      font-family: var(--font-display);
       font-size: 2.2rem;
-      font-weight: 700;
+      font-weight: 800;
+      letter-spacing: -0.03em;
       color: var(--accent);
     }
 
@@ -382,8 +398,10 @@
       border-radius: 10px;
       color: var(--text-main);
       text-decoration: none;
+      font-family: var(--font-display);
       font-weight: 600;
       font-size: 0.95rem;
+      letter-spacing: -0.015em;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
@@ -430,7 +448,7 @@
     }
 
     .w3w-address {
-      font-family: "Source Sans 3", "Inter", "Segoe UI", Roboto, sans-serif;
+      font-family: var(--font-display);
       font-size: 0.98rem;
       font-weight: 700;
       letter-spacing: -0.015em;
@@ -459,6 +477,7 @@
       background: rgba(225, 31, 38, 0.1);
       color: var(--text-main);
       text-decoration: none;
+      font-family: var(--font-display);
       font-size: 0.9rem;
       font-weight: 700;
       transition: background 0.15s ease, border-color 0.15s ease;
@@ -505,16 +524,7 @@
 
   <main class="dashboard-grid" id="dashboard-grid">
 
-    <!-- REGIONAL FORECAST -->
-    <section class="card" data-card-id="forecast">
-      <div class="card-header">
-        <span class="card-title">Regional Forecast</span>
-        <span class="badge" id="weather-location-label">Merthyr Tydfil</span>
-      </div>
-      <div id="weather-content">Loading forecast...</div>
-    </section>
-
-    <!-- PERSONAL WEATHER STATION -->
+    <!-- 1. PERSONAL WEATHER STATION -->
     <section class="card card-wide" data-card-id="station">
       <div class="card-header">
         <span class="card-title">Personal Weather Station</span>
@@ -523,7 +533,7 @@
       <div class="iframe-wrapper" id="station-container"></div>
     </section>
 
-    <!-- PATROL & MEDIC FORMS -->
+    <!-- 2. PATROL & MEDIC FORMS -->
     <section class="card" data-card-id="forms">
       <div class="card-header">
         <span class="card-title">Patrol &amp; Medic Forms</span>
@@ -545,7 +555,23 @@
       </div>
     </section>
 
-    <!-- DRUG REFERENCE & CHECKLISTS -->
+    <!-- 3. BPW TRAIL AND ACCESS MAP -->
+    <section class="card card-wide" data-card-id="access-map">
+      <div class="card-header">
+        <span class="card-title">BPW Trail and Access Map</span>
+        <a href="Map%20BPW.png" target="_blank" rel="noopener" class="badge" style="text-decoration: none;">Open Full Size &nearr;</a>
+      </div>
+      <a href="Map%20BPW.png" target="_blank" rel="noopener" title="Click to open full-resolution map">
+        <img
+          src="Map%20BPW.png"
+          alt="BPW Trail and Access Map"
+          class="trail-map-img"
+          loading="lazy"
+        />
+      </a>
+    </section>
+
+    <!-- 4. DRUGS & CHECKLISTS -->
     <section class="card" data-card-id="drugs">
       <div class="card-header">
         <span class="card-title">Drugs &amp; Checklists</span>
@@ -560,14 +586,34 @@
           <span>Entonox Checklist</span>
           <span>&nearr;</span>
         </a>
-        <a href="Algo.png" target="_blank" rel="noopener" class="form-btn">
+        <a href="pararange.png" target="_blank" rel="noopener" class="form-btn">
           <span>Paracetamol Ranges</span>
+          <span>&nearr;</span>
+        </a>
+        <a href="Algo.png" target="_blank" rel="noopener" class="form-btn">
+          <span>Algorithm</span>
           <span>&nearr;</span>
         </a>
       </div>
     </section>
 
-    <!-- WHAT3WORDS USEFUL LOCATIONS -->
+    <!-- 5. VITALS RANGES -->
+    <section class="card card-wide" data-card-id="vitals">
+      <div class="card-header">
+        <span class="card-title">Vitals Ranges</span>
+        <a href="Vitals.jpg" target="_blank" rel="noopener" class="badge" style="text-decoration: none;">Open Full Size &nearr;</a>
+      </div>
+      <a href="Vitals.jpg" target="_blank" rel="noopener" title="Click to open full-resolution vitals ranges chart">
+        <img
+          src="Vitals.jpg"
+          alt="Vitals Ranges"
+          class="trail-map-img"
+          loading="lazy"
+        />
+      </a>
+    </section>
+
+    <!-- 6. WHAT3WORDS USEFUL LOCATIONS -->
     <section class="card" data-card-id="w3w">
       <div class="card-header">
         <span class="card-title">what3words Locations</span>
@@ -597,39 +643,7 @@
       </a>
     </section>
 
-    <!-- VITALS RANGES -->
-    <section class="card card-wide" data-card-id="vitals">
-      <div class="card-header">
-        <span class="card-title">Vitals Ranges</span>
-        <a href="Vitals.jpg" target="_blank" rel="noopener" class="badge" style="text-decoration: none;">Open Full Size &nearr;</a>
-      </div>
-      <a href="Vitals.jpg" target="_blank" rel="noopener" title="Click to open full-resolution vitals ranges chart">
-        <img
-          src="Vitals.jpg"
-          alt="Vitals Ranges"
-          class="trail-map-img"
-          loading="lazy"
-        />
-      </a>
-    </section>
-
-    <!-- BPW TRAIL AND ACCESS MAP -->
-    <section class="card card-wide" data-card-id="access-map">
-      <div class="card-header">
-        <span class="card-title">BPW Trail and Access Map</span>
-        <a href="Map%20BPW.png" target="_blank" rel="noopener" class="badge" style="text-decoration: none;">Open Full Size &nearr;</a>
-      </div>
-      <a href="Map%20BPW.png" target="_blank" rel="noopener" title="Click to open full-resolution map">
-        <img
-          src="Map%20BPW.png"
-          alt="BPW Trail and Access Map"
-          class="trail-map-img"
-          loading="lazy"
-        />
-      </a>
-    </section>
-
-    <!-- BIKEPARK WALES TRAIL MAP -->
+    <!-- 7. BIKEPARK WALES TRAIL MAP -->
     <section class="card" data-card-id="trail-map">
       <div class="card-header">
         <span class="card-title">BikePark Wales Trail Map</span>
@@ -643,6 +657,15 @@
           loading="lazy"
         />
       </a>
+    </section>
+
+    <!-- REGIONAL FORECAST (kept in layout config for optional use) -->
+    <section class="card" data-card-id="forecast" style="display: none;">
+      <div class="card-header">
+        <span class="card-title">Regional Forecast</span>
+        <span class="badge" id="weather-location-label">Merthyr Tydfil</span>
+      </div>
+      <div id="weather-content">Loading forecast...</div>
     </section>
 
   </main>
@@ -659,19 +682,19 @@
       }
     };
 
-    const LAYOUT_STORAGE_KEY = "bpw_dashboard_layout_v1";
+    const LAYOUT_STORAGE_KEY = "bpw_dashboard_layout_v2";
 
     const DEFAULT_LAYOUT = {
-      order: ["forecast", "station", "forms", "drugs", "w3w", "vitals", "access-map", "trail-map"],
+      order: ["station", "forms", "access-map", "drugs", "vitals", "w3w", "trail-map", "forecast"],
       cards: {
-        "forecast":   { wide: false, height: "auto" },
         "station":    { wide: true,  height: "auto" },
         "forms":      { wide: false, height: "auto" },
-        "drugs":      { wide: false, height: "auto" },
-        "w3w":        { wide: false, height: "auto" },
-        "vitals":     { wide: true,  height: "auto" },
         "access-map": { wide: true,  height: "auto" },
-        "trail-map":  { wide: false, height: "auto" }
+        "drugs":      { wide: false, height: "auto" },
+        "vitals":     { wide: true,  height: "auto" },
+        "w3w":        { wide: false, height: "auto" },
+        "trail-map":  { wide: false, height: "auto" },
+        "forecast":   { wide: false, height: "auto" }
       }
     };
 
@@ -882,7 +905,9 @@
 
     async function loadOpenMeteo() {
       const container = document.getElementById("weather-content");
-      document.getElementById("weather-location-label").textContent = CONFIG.weather.locationName;
+      const labelEl = document.getElementById("weather-location-label");
+      if (!container || !labelEl) return;
+      labelEl.textContent = CONFIG.weather.locationName;
 
       const { latitude, longitude, temperatureUnit, windSpeedUnit } = CONFIG.weather;
       const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m,weather_code&hourly=freezing_level_height&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&temperature_unit=${temperatureUnit}&wind_speed_unit=${windSpeedUnit}&models=ukmo_seamless&timezone=auto&forecast_days=5`;
