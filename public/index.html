@@ -9,18 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card-bg: #1e293b;
-      --card-border: #334155;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --bg: #0b0e12;
+      --card-bg: #14181f;
+      --card-border: #262c36;
+      --text-main: #f4f6f8;
+      --text-muted: #9aa3b2;
       --accent: #eab308;
       --accent-soft: rgba(234, 179, 8, 0.14);
       --danger: #f87171;
       --w3w-red: #e11f26;
       --radius: 14px;
       --font-display: "Sublima", "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: "Sublima", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     *, *::before, *::after {
@@ -52,9 +52,9 @@
 
     header h1 {
       font-family: var(--font-display);
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       font-weight: 800;
-      letter-spacing: -0.035em;
+      letter-spacing: -0.04em;
     }
 
     .header-meta {
@@ -81,11 +81,11 @@
     button.btn:hover,
     button.btn.active {
       background: var(--accent);
-      color: #0f172a;
+      color: #0b0e12;
     }
 
     button.btn-subtle {
-      background: rgba(15, 23, 42, 0.6);
+      background: #10141a;
       color: var(--text-main);
       border: 1px solid var(--card-border);
       padding: 5px 10px;
@@ -113,7 +113,7 @@
 
     button.btn-danger:hover {
       background: var(--danger);
-      color: #0f172a;
+      color: #0b0e12;
     }
 
     /* Layout Toolbar (visible when Edit Layout is active) */
@@ -142,7 +142,7 @@
       gap: 8px;
     }
 
-    /* Responsive Grid: Multi-column on desktop, single-column stack on mobile */
+    /* Responsive Grid */
     .dashboard-grid {
       max-width: 1500px;
       margin: 0 auto;
@@ -185,7 +185,6 @@
       transform: scale(1.01);
     }
 
-    /* Per-card Layout Controls Bar */
     .card-layout-bar {
       display: none;
       flex-wrap: wrap;
@@ -193,7 +192,7 @@
       align-items: center;
       gap: 6px;
       padding: 8px 10px;
-      background: rgba(15, 23, 42, 0.75);
+      background: #0e1218;
       border: 1px solid var(--card-border);
       border-radius: 8px;
       font-size: 0.78rem;
@@ -258,9 +257,9 @@
 
     .card-title {
       font-family: var(--font-display);
-      font-size: 1.12rem;
+      font-size: 1.14rem;
       font-weight: 700;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.03em;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -282,7 +281,6 @@
       letter-spacing: -0.02em;
     }
 
-    /* Weather Station Iframe — Sized for 760x200 signature widget by default */
     .iframe-wrapper {
       position: relative;
       width: 100%;
@@ -290,7 +288,7 @@
       height: 200px;
       border-radius: 10px;
       overflow: hidden;
-      background: #0b1120;
+      background: #0a0d12;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -312,13 +310,12 @@
       font-size: 0.9rem;
     }
 
-    /* Open-Meteo Forecast */
     .current-weather {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: rgba(15, 23, 42, 0.5);
+      background: #10141a;
       padding: 14px;
       border-radius: 10px;
     }
@@ -338,7 +335,7 @@
       align-items: center;
       gap: 8px;
       padding: 8px 12px;
-      background: rgba(15, 23, 42, 0.45);
+      background: #10141a;
       border: 1px solid var(--card-border);
       border-radius: 8px;
       font-size: 0.85rem;
@@ -360,12 +357,11 @@
       justify-content: space-between;
       align-items: center;
       padding: 8px 10px;
-      background: rgba(15, 23, 42, 0.35);
+      background: #10141a;
       border-radius: 8px;
       font-size: 0.9rem;
     }
 
-    /* Maps & Reference Images */
     .trail-map-img {
       width: 100%;
       height: auto;
@@ -379,7 +375,6 @@
       opacity: 0.92;
     }
 
-    /* Patrol Jotform & Drug Reference Buttons */
     .form-links {
       display: flex;
       flex-direction: column;
@@ -392,7 +387,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 14px 16px;
-      background: rgba(15, 23, 42, 0.55);
+      background: #10141a;
       border: 1px solid var(--card-border);
       border-left: 4px solid var(--accent);
       border-radius: 10px;
@@ -401,7 +396,7 @@
       font-family: var(--font-display);
       font-weight: 600;
       font-size: 0.95rem;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
@@ -414,7 +409,6 @@
       border-left-color: var(--danger);
     }
 
-    /* what3words Card */
     .w3w-list {
       display: flex;
       flex-direction: column;
@@ -428,7 +422,7 @@
       align-items: center;
       gap: 8px;
       padding: 12px 14px;
-      background: rgba(15, 23, 42, 0.55);
+      background: #10141a;
       border: 1px solid var(--card-border);
       border-left: 4px solid var(--w3w-red);
       border-radius: 10px;
@@ -524,7 +518,6 @@
 
   <main class="dashboard-grid" id="dashboard-grid">
 
-    <!-- 1. PERSONAL WEATHER STATION -->
     <section class="card card-wide" data-card-id="station">
       <div class="card-header">
         <span class="card-title">Personal Weather Station</span>
@@ -533,7 +526,6 @@
       <div class="iframe-wrapper" id="station-container"></div>
     </section>
 
-    <!-- 2. PATROL & MEDIC FORMS -->
     <section class="card" data-card-id="forms">
       <div class="card-header">
         <span class="card-title">Patrol &amp; Medic Forms</span>
@@ -555,23 +547,16 @@
       </div>
     </section>
 
-    <!-- 3. BPW TRAIL AND ACCESS MAP -->
     <section class="card card-wide" data-card-id="access-map">
       <div class="card-header">
         <span class="card-title">BPW Trail and Access Map</span>
         <a href="Map%20BPW.png" target="_blank" rel="noopener" class="badge" style="text-decoration: none;">Open Full Size &nearr;</a>
       </div>
       <a href="Map%20BPW.png" target="_blank" rel="noopener" title="Click to open full-resolution map">
-        <img
-          src="Map%20BPW.png"
-          alt="BPW Trail and Access Map"
-          class="trail-map-img"
-          loading="lazy"
-        />
+        <img src="Map%20BPW.png" alt="BPW Trail and Access Map" class="trail-map-img" loading="lazy" />
       </a>
     </section>
 
-    <!-- 4. DRUGS & CHECKLISTS -->
     <section class="card" data-card-id="drugs">
       <div class="card-header">
         <span class="card-title">Drugs &amp; Checklists</span>
@@ -597,23 +582,16 @@
       </div>
     </section>
 
-    <!-- 5. VITALS RANGES -->
     <section class="card card-wide" data-card-id="vitals">
       <div class="card-header">
         <span class="card-title">Vitals Ranges</span>
         <a href="Vitals.jpg" target="_blank" rel="noopener" class="badge" style="text-decoration: none;">Open Full Size &nearr;</a>
       </div>
       <a href="Vitals.jpg" target="_blank" rel="noopener" title="Click to open full-resolution vitals ranges chart">
-        <img
-          src="Vitals.jpg"
-          alt="Vitals Ranges"
-          class="trail-map-img"
-          loading="lazy"
-        />
+        <img src="Vitals.jpg" alt="Vitals Ranges" class="trail-map-img" loading="lazy" />
       </a>
     </section>
 
-    <!-- 6. WHAT3WORDS USEFUL LOCATIONS -->
     <section class="card" data-card-id="w3w">
       <div class="card-header">
         <span class="card-title">what3words Locations</span>
@@ -643,23 +621,16 @@
       </a>
     </section>
 
-    <!-- 7. BIKEPARK WALES TRAIL MAP -->
     <section class="card" data-card-id="trail-map">
       <div class="card-header">
         <span class="card-title">BikePark Wales Trail Map</span>
         <a href="https://www.bikeparkwales.com/trail-map" target="_blank" rel="noopener" class="badge" style="text-decoration: none;">Live Status &nearr;</a>
       </div>
       <a href="https://www.bikeparkwales.com/trail-map" target="_blank" rel="noopener">
-        <img
-          src="https://www.bikeparkwales.com/images/BPW_TRAILS_MAP_TRAILS_V14_1.jpg"
-          alt="BikePark Wales Trail Map"
-          class="trail-map-img"
-          loading="lazy"
-        />
+        <img src="https://www.bikeparkwales.com/images/BPW_TRAILS_MAP_TRAILS_V14_1.jpg" alt="BikePark Wales Trail Map" class="trail-map-img" loading="lazy" />
       </a>
     </section>
 
-    <!-- REGIONAL FORECAST (kept in layout config for optional use) -->
     <section class="card" data-card-id="forecast" style="display: none;">
       <div class="card-header">
         <span class="card-title">Regional Forecast</span>
