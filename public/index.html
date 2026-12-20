@@ -4,24 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Personal Command Dashboard</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#121420" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121420'/%3E%3Crect x='25' y='12' width='14' height='40' rx='3' fill='%23e11f26'/%3E%3Crect x='12' y='25' width='40' height='14' rx='3' fill='%23e11f26'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #121420;
-      --card-bg: rgba(17, 19, 34, 0.82);
-      --card-surface: rgba(25, 28, 49, 0.78);
-      --card-border: rgba(167, 139, 250, 0.24);
-      --text-main: #f8fafc;
-      --text-muted: #b4b9d4;
-      --accent: #8b5cf6;
-      --accent-bright: #a78bfa;
-      --accent-soft: rgba(139, 92, 246, 0.18);
+      --bg: #0b0e12;
+      --card-bg: rgba(20, 24, 31, 0.88);
+      --card-surface: rgba(16, 20, 26, 0.84);
+      --card-border: #262c36;
+      --text-main: #f4f6f8;
+      --text-muted: #9aa3b2;
+      --accent: #eab308;
+      --accent-soft: rgba(234, 179, 8, 0.14);
       --danger: #fb7185;
       --w3w-red: #e11f26;
       --radius: 14px;
-      --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Sublima", "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
@@ -34,7 +39,7 @@
     body {
       font-family: var(--font-body);
       background:
-        linear-gradient(180deg, rgba(15, 17, 30, 0.62) 0%, rgba(15, 17, 30, 0.76) 100%),
+        linear-gradient(180deg, rgba(11, 14, 18, 0.72) 0%, rgba(11, 14, 18, 0.86) 100%),
         url("background.jpg") center / cover fixed no-repeat var(--bg);
       color: var(--text-main);
       padding: 16px;
@@ -62,7 +67,7 @@
       font-family: var(--font-display);
       font-size: 1.7rem;
       font-weight: 800;
-      letter-spacing: -0.035em;
+      letter-spacing: -0.04em;
       color: var(--text-main);
     }
 
@@ -76,22 +81,21 @@
     }
 
     button.btn {
-      background: var(--accent);
-      color: #ffffff;
-      border: 1px solid var(--accent-bright);
-      padding: 6px 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 6px 12px;
       border-radius: 8px;
       font-family: var(--font-display);
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
     }
 
     button.btn:hover,
     button.btn.active {
-      background: var(--accent-bright);
-      color: #0f111e;
+      background: var(--accent);
+      color: #0b0e12;
     }
 
     button.btn-subtle {
@@ -106,12 +110,12 @@
     }
 
     button.btn-subtle:hover {
-      border-color: var(--accent-bright);
-      color: var(--accent-bright);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     button.btn-danger {
-      background: rgba(251, 113, 133, 0.16);
+      background: rgba(251, 113, 133, 0.14);
       color: var(--danger);
       border: 1px solid var(--danger);
       padding: 5px 10px;
@@ -123,16 +127,15 @@
 
     button.btn-danger:hover {
       background: var(--danger);
-      color: #0f111e;
+      color: #0b0e12;
     }
 
-    /* Layout Toolbar (visible when Edit Layout is active) */
     .layout-toolbar {
       max-width: 1500px;
       margin: 0 auto 16px auto;
       padding: 12px 16px;
       background: var(--card-bg);
-      border: 1px dashed var(--accent-bright);
+      border: 1px dashed var(--accent);
       border-radius: 12px;
       backdrop-filter: blur(12px);
       display: none;
@@ -153,7 +156,6 @@
       gap: 8px;
     }
 
-    /* Responsive Grid */
     .dashboard-grid {
       max-width: 1500px;
       margin: 0 auto;
@@ -183,7 +185,7 @@
     }
 
     body.editing-layout .card {
-      border-color: var(--accent-bright);
+      border-color: rgba(234, 179, 8, 0.65);
       cursor: grab;
     }
 
@@ -193,7 +195,7 @@
     }
 
     body.editing-layout .card.drag-over {
-      border: 2px dashed var(--accent-bright);
+      border: 2px dashed var(--accent);
       transform: scale(1.01);
     }
 
@@ -221,7 +223,7 @@
     }
 
     .drag-handle {
-      color: var(--accent-bright);
+      color: var(--accent);
       font-weight: 700;
       padding: 2px 6px;
       user-select: none;
@@ -239,14 +241,14 @@
     }
 
     .card-layout-bar button:hover {
-      border-color: var(--accent-bright);
-      color: var(--accent-bright);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .card-layout-bar button.is-on {
       background: var(--accent-soft);
-      border-color: var(--accent-bright);
-      color: var(--accent-bright);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .card-layout-bar select {
@@ -271,7 +273,7 @@
       font-family: var(--font-display);
       font-size: 1.14rem;
       font-weight: 700;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.03em;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -279,18 +281,16 @@
 
     .badge {
       font-size: 0.75rem;
-      padding: 2px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
       background: var(--accent-soft);
-      color: var(--accent-bright);
-      border: 1px solid rgba(167, 139, 250, 0.35);
+      color: var(--accent);
       font-weight: 600;
     }
 
     .badge-w3w {
-      background: rgba(225, 31, 38, 0.16);
-      color: #ff6b70;
-      border-color: rgba(225, 31, 38, 0.4);
+      background: rgba(225, 31, 38, 0.14);
+      color: #ff4d52;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
@@ -302,7 +302,7 @@
       height: 200px;
       border-radius: 10px;
       overflow: hidden;
-      background: rgba(12, 14, 26, 0.85);
+      background: #0a0d12;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -339,7 +339,7 @@
       font-size: 2.2rem;
       font-weight: 800;
       letter-spacing: -0.03em;
-      color: var(--accent-bright);
+      color: var(--accent);
     }
 
     .sun-times {
@@ -386,7 +386,7 @@
     }
 
     .trail-map-img:hover {
-      opacity: 0.94;
+      opacity: 0.92;
     }
 
     .form-links {
@@ -403,19 +403,19 @@
       padding: 14px 16px;
       background: var(--card-surface);
       border: 1px solid var(--card-border);
-      border-left: 4px solid var(--accent-bright);
+      border-left: 4px solid var(--accent);
       border-radius: 10px;
       color: var(--text-main);
       text-decoration: none;
       font-family: var(--font-display);
       font-weight: 600;
       font-size: 0.95rem;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .form-btn:hover {
-      border-color: var(--accent-bright);
+      border-color: var(--accent);
       background: var(--accent-soft);
     }
 
@@ -446,7 +446,7 @@
 
     .w3w-item:hover {
       border-color: var(--w3w-red);
-      background: rgba(225, 31, 38, 0.12);
+      background: rgba(225, 31, 38, 0.08);
     }
 
     .w3w-place {
@@ -481,8 +481,8 @@
       margin-top: 2px;
       padding: 10px 12px;
       border-radius: 8px;
-      border: 1px solid rgba(225, 31, 38, 0.5);
-      background: rgba(225, 31, 38, 0.14);
+      border: 1px solid rgba(225, 31, 38, 0.45);
+      background: rgba(225, 31, 38, 0.1);
       color: var(--text-main);
       text-decoration: none;
       font-family: var(--font-display);
@@ -492,14 +492,14 @@
     }
 
     .w3w-footer-link:hover {
-      background: rgba(225, 31, 38, 0.24);
+      background: rgba(225, 31, 38, 0.22);
       border-color: var(--w3w-red);
     }
 
     .error-msg {
       color: var(--danger);
       font-size: 0.85rem;
-      background: rgba(251, 113, 133, 0.14);
+      background: rgba(251, 113, 133, 0.12);
       padding: 10px;
       border-radius: 8px;
     }
@@ -963,7 +963,7 @@
           <div class="sun-times">
             <span>Sunrise: <strong>${sunriseStr}</strong></span>
             <span>Sunset: <strong>${sunsetStr}</strong></span>
-            <span style="color: var(--accent-bright); font-weight: 600;">${daylightStatus}</span>
+            <span style="color: var(--accent); font-weight: 600;">${daylightStatus}</span>
           </div>
           <div class="forecast-list">${dailyHtml}</div>
         `;
@@ -992,6 +992,12 @@
       const now = new Date();
       document.getElementById("last-updated").textContent =
         `Updated ${now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
     }
 
     initDashboard();
