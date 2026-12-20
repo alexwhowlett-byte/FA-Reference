@@ -9,17 +9,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0e12;
-      --card-bg: #14181f;
-      --card-border: #262c36;
-      --text-main: #f4f6f8;
-      --text-muted: #9aa3b2;
-      --accent: #eab308;
-      --accent-soft: rgba(234, 179, 8, 0.14);
-      --danger: #f87171;
+      --bg: #121420;
+      --card-bg: rgba(17, 19, 34, 0.82);
+      --card-surface: rgba(25, 28, 49, 0.78);
+      --card-border: rgba(167, 139, 250, 0.24);
+      --text-main: #f8fafc;
+      --text-muted: #b4b9d4;
+      --accent: #8b5cf6;
+      --accent-bright: #a78bfa;
+      --accent-soft: rgba(139, 92, 246, 0.18);
+      --danger: #fb7185;
       --w3w-red: #e11f26;
       --radius: 14px;
-      --font-display: "Sublima", "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
@@ -31,18 +33,24 @@
 
     body {
       font-family: var(--font-body);
-      background: var(--bg);
+      background:
+        linear-gradient(180deg, rgba(15, 17, 30, 0.62) 0%, rgba(15, 17, 30, 0.76) 100%),
+        url("background.jpg") center / cover fixed no-repeat var(--bg);
       color: var(--text-main);
       padding: 16px;
       line-height: 1.5;
       letter-spacing: -0.01em;
+      min-height: 100vh;
     }
 
     header {
       max-width: 1500px;
       margin: 0 auto 20px auto;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--card-border);
+      padding: 14px 18px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(12px);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -54,7 +62,8 @@
       font-family: var(--font-display);
       font-size: 1.7rem;
       font-weight: 800;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.035em;
+      color: var(--text-main);
     }
 
     .header-meta {
@@ -67,25 +76,26 @@
     }
 
     button.btn {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 6px 12px;
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent-bright);
+      padding: 6px 14px;
       border-radius: 8px;
       font-family: var(--font-display);
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
     }
 
     button.btn:hover,
     button.btn.active {
-      background: var(--accent);
-      color: #0b0e12;
+      background: var(--accent-bright);
+      color: #0f111e;
     }
 
     button.btn-subtle {
-      background: #10141a;
+      background: var(--card-surface);
       color: var(--text-main);
       border: 1px solid var(--card-border);
       padding: 5px 10px;
@@ -96,12 +106,12 @@
     }
 
     button.btn-subtle:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--accent-bright);
+      color: var(--accent-bright);
     }
 
     button.btn-danger {
-      background: rgba(248, 113, 113, 0.12);
+      background: rgba(251, 113, 133, 0.16);
       color: var(--danger);
       border: 1px solid var(--danger);
       padding: 5px 10px;
@@ -113,7 +123,7 @@
 
     button.btn-danger:hover {
       background: var(--danger);
-      color: #0b0e12;
+      color: #0f111e;
     }
 
     /* Layout Toolbar (visible when Edit Layout is active) */
@@ -122,8 +132,9 @@
       margin: 0 auto 16px auto;
       padding: 12px 16px;
       background: var(--card-bg);
-      border: 1px dashed var(--accent);
+      border: 1px dashed var(--accent-bright);
       border-radius: 12px;
+      backdrop-filter: blur(12px);
       display: none;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -163,6 +174,7 @@
       border: 1px solid var(--card-border);
       border-radius: var(--radius);
       padding: 18px;
+      backdrop-filter: blur(12px);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -171,7 +183,7 @@
     }
 
     body.editing-layout .card {
-      border-color: rgba(234, 179, 8, 0.65);
+      border-color: var(--accent-bright);
       cursor: grab;
     }
 
@@ -181,7 +193,7 @@
     }
 
     body.editing-layout .card.drag-over {
-      border: 2px dashed var(--accent);
+      border: 2px dashed var(--accent-bright);
       transform: scale(1.01);
     }
 
@@ -192,7 +204,7 @@
       align-items: center;
       gap: 6px;
       padding: 8px 10px;
-      background: #0e1218;
+      background: var(--card-surface);
       border: 1px solid var(--card-border);
       border-radius: 8px;
       font-size: 0.78rem;
@@ -209,7 +221,7 @@
     }
 
     .drag-handle {
-      color: var(--accent);
+      color: var(--accent-bright);
       font-weight: 700;
       padding: 2px 6px;
       user-select: none;
@@ -227,14 +239,14 @@
     }
 
     .card-layout-bar button:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--accent-bright);
+      color: var(--accent-bright);
     }
 
     .card-layout-bar button.is-on {
       background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
+      border-color: var(--accent-bright);
+      color: var(--accent-bright);
     }
 
     .card-layout-bar select {
@@ -259,7 +271,7 @@
       font-family: var(--font-display);
       font-size: 1.14rem;
       font-weight: 700;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.025em;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -267,16 +279,18 @@
 
     .badge {
       font-size: 0.75rem;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-bright);
+      border: 1px solid rgba(167, 139, 250, 0.35);
       font-weight: 600;
     }
 
     .badge-w3w {
-      background: rgba(225, 31, 38, 0.14);
-      color: #ff4d52;
+      background: rgba(225, 31, 38, 0.16);
+      color: #ff6b70;
+      border-color: rgba(225, 31, 38, 0.4);
       font-weight: 700;
       letter-spacing: -0.02em;
     }
@@ -288,7 +302,7 @@
       height: 200px;
       border-radius: 10px;
       overflow: hidden;
-      background: #0a0d12;
+      background: rgba(12, 14, 26, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -315,7 +329,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: #10141a;
+      background: var(--card-surface);
       padding: 14px;
       border-radius: 10px;
     }
@@ -325,7 +339,7 @@
       font-size: 2.2rem;
       font-weight: 800;
       letter-spacing: -0.03em;
-      color: var(--accent);
+      color: var(--accent-bright);
     }
 
     .sun-times {
@@ -335,7 +349,7 @@
       align-items: center;
       gap: 8px;
       padding: 8px 12px;
-      background: #10141a;
+      background: var(--card-surface);
       border: 1px solid var(--card-border);
       border-radius: 8px;
       font-size: 0.85rem;
@@ -357,7 +371,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 8px 10px;
-      background: #10141a;
+      background: var(--card-surface);
       border-radius: 8px;
       font-size: 0.9rem;
     }
@@ -372,7 +386,7 @@
     }
 
     .trail-map-img:hover {
-      opacity: 0.92;
+      opacity: 0.94;
     }
 
     .form-links {
@@ -387,21 +401,21 @@
       justify-content: space-between;
       align-items: center;
       padding: 14px 16px;
-      background: #10141a;
+      background: var(--card-surface);
       border: 1px solid var(--card-border);
-      border-left: 4px solid var(--accent);
+      border-left: 4px solid var(--accent-bright);
       border-radius: 10px;
       color: var(--text-main);
       text-decoration: none;
       font-family: var(--font-display);
       font-weight: 600;
       font-size: 0.95rem;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.015em;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .form-btn:hover {
-      border-color: var(--accent);
+      border-color: var(--accent-bright);
       background: var(--accent-soft);
     }
 
@@ -422,7 +436,7 @@
       align-items: center;
       gap: 8px;
       padding: 12px 14px;
-      background: #10141a;
+      background: var(--card-surface);
       border: 1px solid var(--card-border);
       border-left: 4px solid var(--w3w-red);
       border-radius: 10px;
@@ -432,7 +446,7 @@
 
     .w3w-item:hover {
       border-color: var(--w3w-red);
-      background: rgba(225, 31, 38, 0.08);
+      background: rgba(225, 31, 38, 0.12);
     }
 
     .w3w-place {
@@ -467,8 +481,8 @@
       margin-top: 2px;
       padding: 10px 12px;
       border-radius: 8px;
-      border: 1px solid rgba(225, 31, 38, 0.45);
-      background: rgba(225, 31, 38, 0.1);
+      border: 1px solid rgba(225, 31, 38, 0.5);
+      background: rgba(225, 31, 38, 0.14);
       color: var(--text-main);
       text-decoration: none;
       font-family: var(--font-display);
@@ -478,14 +492,14 @@
     }
 
     .w3w-footer-link:hover {
-      background: rgba(225, 31, 38, 0.22);
+      background: rgba(225, 31, 38, 0.24);
       border-color: var(--w3w-red);
     }
 
     .error-msg {
       color: var(--danger);
       font-size: 0.85rem;
-      background: rgba(248, 113, 113, 0.1);
+      background: rgba(251, 113, 133, 0.14);
       padding: 10px;
       border-radius: 8px;
     }
@@ -532,6 +546,10 @@
         <span class="badge">Jotform</span>
       </div>
       <div class="form-links">
+        <a href="injury%20Classification.png" target="_blank" rel="noopener" class="form-btn">
+          <span>Injury Classification</span>
+          <span>&nearr;</span>
+        </a>
         <a href="https://form.jotform.com/251403942116045" target="_blank" rel="noopener" class="form-btn urgent">
           <span>Incident Report Forms</span>
           <span>&nearr;</span>
@@ -575,7 +593,7 @@
           <span>Paracetamol Ranges</span>
           <span>&nearr;</span>
         </a>
-        <a href="Algo.png" target="_blank" rel="noopener" class="form-btn">
+        <a href="Algorithm%202.jpg" target="_blank" rel="noopener" class="form-btn">
           <span>Algorithm</span>
           <span>&nearr;</span>
         </a>
@@ -945,7 +963,7 @@
           <div class="sun-times">
             <span>Sunrise: <strong>${sunriseStr}</strong></span>
             <span>Sunset: <strong>${sunsetStr}</strong></span>
-            <span style="color: var(--accent); font-weight: 600;">${daylightStatus}</span>
+            <span style="color: var(--accent-bright); font-weight: 600;">${daylightStatus}</span>
           </div>
           <div class="forecast-list">${dailyHtml}</div>
         `;
